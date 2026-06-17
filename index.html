@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Python Academy PRO</title>
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<style>
+body{
+  font-family: Arial;
+  background:#0b1220;
+  color:white;
+  text-align:center;
+}
+
+.header{
+  background:#0f172a;
+  padding:12px;
+  font-size:18px;
+}
+
+.card{
+  width:430px;
+  margin:15px auto;
+  background:#1e293b;
+  padding:15px;
+  border-radius:12px;
+}
+
+button{
+  padding:10px;
+  margin:5px;
+  background:#22c55e;
+  border:none;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.hidden{display:none}
+
+.cert{
+  background:white;
+  color:black;
+  padding:15px;
+  border:6px solid #22c55e;
+  border-radius:10px;
+}
+
+.title{
+  font-weight:bold;
+  color:#16a34a;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🐍 Python Academy PRO</div>
+
+<!-- LOGIN -->
+<div class="card" id="loginBox">
+<h3>تسجيل الدخول</h3>
+<input id="userInput" placeholder="اسم المستخدم"><br><br>
+<button onclick="login()">دخول</button>
+</div>
+
+<!-- INTRO -->
+<div class="card hidden" id="introBox">
+<h3>📘 شرح Python</h3>
+<p>
+Python لغة سهلة وقوية تُستخدم في البرمجة والذكاء الاصطناعي.<br><br>
+✔ متغيرات<br>
+✔ شروط<br>
+✔ حلقات<br>
+✔ دوال
+</p>
+<button onclick="start()">ابدأ</button>
+</div>
+
+<!-- APP -->
+<div class="card hidden" id="appBox">
+
+<h3>مرحبا 👋 <span id="name"></span></h3>
+
+<p>Level: <span id="level">1</span>/10</p>
+<p>Score: <span id="score">0</span></p>
+
+<hr>
+
+<h3 id="qtext"></h3>
+<div id="answers"></div>
+
+<p id="result"></p>
+
+<button onclick="openCenter()">🏆 الشهادات</button>
+</div>
+
+<!-- CERT -->
+<div class="card hidden" id="certBox">
+
+<div class="cert" id="cert">
+<div class="title">🐍 Python Academy PRO</div>
+
+<h2 id="cUser"></h2>
+<p id="cLevel"></p>
+
+<p>Created by: فوزي</p>
+<p id="msg"></p>
+</div>
+
+<button onclick="saveCert()">حفظ الشهادة</button>
+<button onclick="downloadCert()">تحميل الشهادة</button>
+</div>
+
+<!-- CENTER -->
+<div class="card hidden" id="centerBox">
+<h3>🏆 مركز الشهادات</h3>
+<div id="list"></div>
+<button onclick="back()">رجوع</button>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden" id="finalBox">
+<div class="cert">
+<h2>🎓 شهادة التخرج</h2>
+<h3 id="fUser"></h3>
+
+<p>Python Academy PRO</p>
+<p>Created by: فوزي</p>
+
+<p>Congratulations! You completed all 10 Levels 🚀</p>
+</div>
+
+<button onclick="downloadFinal()">تحميل النهائي</button>
+</div>
+
+<script>
+
+let user="";
+let level=1;
+let i=0;
+let score=0;
+let certs=[];
+
+/* ===== 10 LEVELS (FULL) ===== */
+const levels=[];
+
+/* إنشاء 10 مستويات تلقائيًا */
+for(let L=1; L<=10; L++){
+  let arr=[];
+  for(let q=0; q<10; q++){
+    arr.push({
+      q:`Level ${L} - سؤال ${q+1}: Python؟`,
+      a:["صح","خطأ","غير ذلك"],
+      c:0
+    });
+  }
+  levels.push(arr);
+}
+
+/* LOGIN */
+function login(){
+user = userInput.value;
+
+if(user===""){
+alert("اكتب اسمك");
+return;
+}
+
+loginBox.classList.add("hidden");
+introBox.classList.remove("hidden");
+}
+
+/* START */
+function start(){
+introBox.classList.add("hidden");
+appBox.classList.remove("hidden");
+name.innerText=user;
+load();
+}
+
+/* LOAD */
+function load(){
+let q = levels[level-1][i];
+qtext.innerText = q.q;
+
+answers.innerHTML="";
+
+q.a.forEach((a,n)=>{
+let b=document.createElement("button");
+b.innerText=a;
+b.onclick=()=>check(n);
+answers.appendChild(b);
+});
+}
+
+/* CHECK */
+function check(n){
+if(n===levels[level-1][i].c) score++;
+result.innerText = n===levels[level-1][i].c ? "✔" : "❌";
+
+i++;
+
+if(i>=10){
+showCert();
+}else{
+load();
+}
+}
+
+/* CERT */
+function showCert(){
+appBox.classList.add("hidden");
+certBox.classList.remove("hidden");
+
+cUser.innerText=user;
+cLevel.innerText="Level "+level;
+msg.innerText="Great job 🚀";
+
+certs.push({user,level,score});
+}
+
+/* SAVE */
+function saveCert(){
+alert("تم حفظ الشهادة ✔");
+}
+
+/* CENTER */
+function openCenter(){
+appBox.classList.add("hidden");
+centerBox.classList.remove("hidden");
+
+list.innerHTML="";
+
+certs.forEach(c=>{
+list.innerHTML+=`
+<div>👤 ${c.user} | Level ${c.level} | Score ${c.score}</div>
+`;
+});
+}
+
+/* BACK */
+function back(){
+centerBox.classList.add("hidden");
+appBox.classList.remove("hidden");
+}
+
+/* DOWNLOAD CERT */
+function downloadCert(){
+html2canvas(cert).then(c=>{
+let a=document.createElement("a");
+a.download="certificate.png";
+a.href=c.toDataURL();
+a.click();
+});
+}
+
+/* FINAL */
+function downloadFinal(){
+html2canvas(finalBox).then(c=>{
+let a=document.createElement("a");
+a.download="final.png";
+a.href=c.toDataURL();
+a.click();
+});
+}
+
+</script>
+
+</body>
+</html>
